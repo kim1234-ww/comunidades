@@ -50,9 +50,13 @@ summary{cursor:pointer;font-weight:600}
 details p{color:var(--mute);margin-top:10px}
 .risk{background:var(--card);border:1px solid var(--bor);padding:14px;border-radius:10px;font-size:.85rem}
 footer{padding:40px 0 60px;font-size:.78rem;color:var(--mute);border-top:1px solid var(--line)}
+.lang{position:fixed;top:14px;right:14px;z-index:9;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-weight:800;font-size:.8rem}
+.lang button{border:0;background:transparent;padding:8px 13px;cursor:pointer;font:inherit;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--bor);color:#fff}
 </style>
 </head>
 <body>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 
 <main>
 <div class="wrap">
@@ -126,7 +130,8 @@ footer{padding:40px 0 60px;font-size:.78rem;color:var(--mute);border-top:1px sol
     <script>
     window.addEventListener('message',function(e){
       if(typeof e.data!=='string'||e.data.indexOf('Tally.FormSubmitted')===-1)return;
-      document.getElementById('psform').outerHTML='<div role="status" style="background:#fff;border:1px solid #E8D9D6;border-radius:16px;padding:24px;margin-top:22px"><h3 style="font-family:Playfair Display,serif;font-size:1.6rem;margin-bottom:10px">¡Tu postulación está en revisión!</h3><p>Reviso cada comunidad personalmente. Si quieres ganar tiempo, elige ya la hora de tu llamada de diagnóstico:</p><a class="btn" style="margin-top:16px" href="https://calendly.com/kimberlygomez/15min" target="_blank" rel="noopener">Agendar mi diagnóstico →</a></div>';
+      var en=document.documentElement.lang==='en';
+      document.getElementById('psform').outerHTML='<div role="status" style="background:#fff;border:1px solid #E8D9D6;border-radius:16px;padding:24px;margin-top:22px"><h3 style="font-family:Playfair Display,serif;font-size:1.6rem;margin-bottom:10px">'+(en?'Your application is under review!':'¡Tu postulación está en revisión!')+'</h3><p>'+(en?'I review every community personally. To save time, book your diagnostic call now:':'Reviso cada comunidad personalmente. Si quieres ganar tiempo, elige ya la hora de tu llamada de diagnóstico:')+'</p><a class="btn" style="margin-top:16px" href="https://calendly.com/kimberlygomez/15min" target="_blank" rel="noopener">'+(en?'Book my diagnostic call →':'Agendar mi diagnóstico →')+'</a></div>';
     });
     </script>
   </section>
@@ -146,5 +151,72 @@ footer{padding:40px 0 60px;font-size:.78rem;color:var(--mute);border-top:1px sol
   <p class="risk"><b>Advertencia de riesgo:</b> Los CFD son instrumentos complejos y conllevan un alto riesgo de perder dinero rápidamente debido al apalancamiento. Aproximadamente el 70% de las cuentas de inversores minoristas pierden dinero al operar con CFD.</p>
   <p style="margin-top:14px">Partner Studio es un servicio para dueños de comunidades. No es asesoramiento de inversión. Las cuentas demo usan dinero virtual.</p>
 </div></footer>
+<script>
+(function(){
+var S='main .eyebrow, main h1, main h2, main .lead, .cmp b, main a.btn, main .note, ul.check li, .card h3, .card p, a.more, summary, details p, footer p';
+var EN=[
+'Partner Studio · For community owners',
+'Your community already makes money for a broker.<em>Launch your own Project 50.</em>',
+'We bring your community the format that already works with traders: 7 days of access to premium tools under your brand, on a demo account, with WhatsApp follow-up. You bring the community; I bring the system. Built for educators and founders with an audience, not for people looking for a link.',
+'A link and a commission',
+'Your own Project 50 edition',
+'Apply with my community →',
+'Book directly',
+'Few partner editions per month · The first step is a personalized diagnostic call',
+'<b>Transparency:</b> I work for a broker. This diagnostic is not independent advice and may lead to a collaboration proposal with my employer. You will see how we get paid before you decide anything.',
+'Sound familiar?',
+'Engaged audience. Unstable income.',
+'Your income depends on a single broker and scattered links.',
+'Whoever handles your account looks at volume, not your business.',
+'You have no onboarding, no measurement and no recurring income.',
+'You follow up with every member and share your analysis by hand.',
+'You protect your community\'s trust and don\'t sell them just anything.',
+'Why talk to me',
+'I see how a broker works from the inside.',
+'I\'m Kimberly Gomez. I know what a broker looks for in a partner, why member onboarding fails and what makes a community last. In every edition I apply that view to your community, with your brand and your numbers.',
+'Discover the full Partner Studio →',
+'What your edition includes',
+'A proven format, with your brand.',
+'7 days on demo','Your members try tools, classes and training with no deposit, under your brand.',
+'Onboarding','Landing page, waitlist and welcome ready: nobody gets lost between interest and an active account.',
+'Measurement','See how many sign up, how many practice and how many stay, edition after edition.',
+'Automation','We help you set up member follow-up: welcome, reminders, and who is engaging and who is going cold.',
+'Your content on autopilot','Your analysis and market ideas reach your community on the right channel at the right time, without doing it by hand.',
+'Diagnostic + 21-day plan','Before launching, we review your community. The plan is yours even if we don\'t work together.',
+'How it works',
+'Three steps.',
+'Apply','A 1-minute form so I can review your community.',
+'Diagnostic','A personalized diagnostic call (15 min) to organize your 21-day plan.',
+'We launch your edition','If it\'s a fit, we prepare your Project 50 with your brand and your calendar.',
+'Apply',
+'Apply with your community for the next edition',
+'Can\'t see the form? <a href="https://tally.so/r/jexBlQ" target="_blank" rel="noopener" style="color:var(--bor)">Open it here</a>. The form is in Spanish; you can answer in English.',
+'Questions',
+'Is it really free?','Yes. The application and the diagnostic have no cost and no commitment.',
+'How do you make money?','Through collaboration agreements with the broker. You will see the full terms in writing before you decide.',
+'Do I have to switch brokers?','The diagnostic doesn\'t require it. If a collaboration with my employer is proposed later, the decision is yours alone.',
+'Is this trading advice?','No. We talk about how your business works. We never give investment advice.',
+'Why only a few editions per month?','Because each edition is prepared by hand with your brand and your calendar. I prefer few and well done.',
+'Who is it not for?','People looking for a quick link or income promises.',
+'<b>Risk warning:</b> CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Approximately 70% of retail investor accounts lose money when trading CFDs.',
+'Partner Studio is a service for community owners. It is not investment advice. Demo accounts use virtual money.'
+];
+var LBL=['Standard affiliate program','Partner Studio'];
+var els=[].slice.call(document.querySelectorAll(S)),ES=els.map(function(e){return e.innerHTML});
+var lbls=[].slice.call(document.querySelectorAll('.lbl')),LES=lbls.map(function(e){return e.lastChild.textContent});
+var T={es:document.title,en:'Partner Studio — Launch a Project 50 for your community'};
+function set(l){
+  document.documentElement.lang=l;document.title=T[l];
+  els.forEach(function(e,i){e.innerHTML=l==='en'?EN[i]:ES[i]});
+  lbls.forEach(function(e,i){e.lastChild.textContent=l==='en'?LBL[i]:LES[i]});
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  try{localStorage.setItem('lang',l)}catch(x){}
+}
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){set(b.dataset.l)}});
+var q=(location.search.match(/lang=(en|es)/)||[])[1],s=null;try{s=localStorage.getItem('lang')}catch(x){}
+var l=q||s||(/^en/i.test(navigator.language||'')?'en':'es');
+if(els.length!==EN.length)console.warn('i18n mismatch',els.length,EN.length);else if(l==='en')set('en');
+})();
+</script>
 </body>
 </html>
